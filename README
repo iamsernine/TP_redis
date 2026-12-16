@@ -1,0 +1,32 @@
+
+# Products API
+
+API REST utilisant Express, MongoDB et Redis.
+
+## Installation
+
+npm install
+
+## Prérequis
+
+- Node.js 18+
+- MongoDB sur le port 27017
+- Redis sur le port 6379
+
+## Démarrage
+
+node index.js
+
+## Endpoints
+
+- GET /seed/products : importe les produits DummyJSON sans doublons.
+- GET /products?limit=10&skip=0 : récupère les produits avec pagination.
+
+## Cache Redis
+
+- HIT : données récupérées depuis Redis.
+- MISS : données récupérées depuis MongoDB.
+- TTL : 60 secondes.
+- Clé de cache basée sur l'URL.
+- duration : durée de la requête en millisecondes.
+- limit=0 : récupère tous les produits à partir de skip.
